@@ -59,6 +59,23 @@ export const projects: readonly Project[] = [
   },
 ];
 
+// An illustrative run of the KhmerDoc-Ai pipeline, shown as an agent trace.
+export const agentRun = {
+  eyebrow: "How I build",
+  title: "Agents that read, retrieve, and answer.",
+  body: "I build retrieval-augmented agents over real documents. Parse the layout, retrieve the evidence, answer with citations, then measure every step.",
+  label: "Example run · KhmerDoc-Ai",
+  prompt: "What is the total on this Khmer invoice, and who issued it?",
+  steps: [
+    { tool: "plan", detail: "Parse layout, find the totals block, answer with sources", ms: 420 },
+    { tool: "ocr.layout", detail: "invoice.pdf → 42 fields, 3 tables", ms: 820 },
+    { tool: "retrieve", detail: "\"total amount\" · top_k 5 · KH‑FUNSD index", ms: 140 },
+    { tool: "llm.answer", detail: "Grounded on 2 passages", ms: 960 },
+  ],
+  answer: "The total is KHR 1,240,000, issued by the vendor named in the header block.",
+  citations: ["p.1 · header", "p.1 · totals"],
+} as const;
+
 export const about = {
   lead: "I build AI for messy, real-world data, including the Khmer documents most models can't read.",
   rest: "RAG agents, layout-aware parsing, and streaming pipelines, taken from research paper to production.",

@@ -25,6 +25,7 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 │   │   ├── Nav.astro
 │   │   ├── Hero.astro
 │   │   ├── AgentCore.astro  # hero canvas box + CSS orb fallback
+│   │   ├── AgentRun.astro   # animated agent trace (example KhmerDoc-Ai run)
 │   │   ├── Work.astro
 │   │   ├── About.astro
 │   │   ├── Contact.astro

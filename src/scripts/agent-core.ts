@@ -4,13 +4,13 @@ import { coreFragment, coreVertex, glowFragment, glowVertex } from "./agent-core
 // Apple Intelligence-style pastels, as sRGB hex.
 const PALETTE = [0x5ac8fa, 0x7d7aff, 0xff6ec7, 0xffb86b] as const;
 
-// One row per agent/tool satellite. Tilt is the orbit plane's Euler rotation.
+// One row per tool the agent calls. Tilt is the orbit plane's Euler rotation.
 const SATELLITES = [
-  { radius: 1.55, size: 0.085, speed: 0.34, phase: 0.4, tilt: [0.42, 0, 0.18], color: 0 },
-  { radius: 1.8, size: 0.075, speed: -0.26, phase: 2.1, tilt: [-0.55, 0, 0.62], color: 1 },
-  { radius: 1.48, size: 0.07, speed: 0.42, phase: 3.6, tilt: [1.15, 0, -0.32], color: 2 },
-  { radius: 1.95, size: 0.095, speed: 0.21, phase: 5.0, tilt: [0.12, 0, -0.9], color: 3 },
-  { radius: 1.7, size: 0.08, speed: -0.31, phase: 1.2, tilt: [-1.05, 0, -0.12], color: 1 },
+  { label: "ocr()", radius: 1.55, size: 0.085, speed: 0.34, phase: 0.4, tilt: [0.42, 0, 0.18], color: 0 },
+  { label: "retrieve()", radius: 1.8, size: 0.075, speed: -0.26, phase: 2.1, tilt: [-0.55, 0, 0.62], color: 1 },
+  { label: "predict()", radius: 1.48, size: 0.07, speed: 0.42, phase: 3.6, tilt: [1.15, 0, -0.32], color: 2 },
+  { label: "sql()", radius: 1.95, size: 0.095, speed: 0.21, phase: 5.0, tilt: [0.12, 0, -0.9], color: 3 },
+  { label: "stream()", radius: 1.7, size: 0.08, speed: -0.31, phase: 1.2, tilt: [-1.05, 0, -0.12], color: 1 },
 ] as const;
 
 // A message cycle: token travels core -> tool, the tool works, the reply travels back.
@@ -105,6 +105,9 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
     depthWrite: false,
   });
   const satelliteMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62 });
+  const labels = document.createElement("div");
+  labels.className = "tools";
+  root.append(labels);
   const satelliteGeometry = new THREE.SphereGeometry(1, 32, 16);
 
   const satellites = SATELLITES.map((s, i) => {
@@ -132,7 +135,21 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
     line.frustumCulled = false;
     spin.add(line);
 
-    return { ...s, orbit, body, line, lineMaterial, offset: (i / SATELLITES.length) * CYCLE_SECONDS };
+    const label = document.createElement("span");
+    label.className = "tool";
+    label.textContent = s.label;
+    labels.append(label);
+
+    return {
+      ...s,
+      orbit,
+      body,
+      line,
+      lineMaterial,
+      label,
+      working: false,
+      offset: (i / SATELLITES.length) * CYCLE_SECONDS,
+    };
   });
 
   const tokens = glowPoints(SATELLITES.length * TRAIL);
@@ -189,8 +206,8 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
       start.copy(satPos).setLength(1.02);
 
       const u = ((time + s.offset) % CYCLE_SECONDS) / CYCLE_SECONDS;
-      const working = u >= OUT_END && u < WORK_END;
-      const ping = working ? Math.sin((Math.PI * (u - OUT_END)) / (WORK_END - OUT_END)) : 0;
+      s.working = u >= OUT_END && u < WORK_END;
+      const ping = s.working ? Math.sin((Math.PI * (u - OUT_END)) / (WORK_END - OUT_END)) : 0;
       s.body.position.copy(satPos);
       s.body.scale.setScalar(s.size * (1 + 0.35 * ping));
 
@@ -218,7 +235,30 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
     tokenAlpha.needsUpdate = true;
   }
 
+  // Pins each tool's HTML label above its satellite; dims it while behind the core.
+  const box = { width: 1, height: 1 };
+  const projected = new THREE.Vector3();
+  function placeLabels() {
+    for (const s of satellites) {
+      s.body.getWorldPosition(projected);
+      const behind = projected.z < -0.3;
+      projected.project(camera);
+      const x = (projected.x * 0.5 + 0.5) * box.width;
+      const y = (0.5 - projected.y * 0.5) * box.height;
+      s.label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, calc(-100% - 12px))`;
+      s.label.classList.toggle("is-behind", behind);
+      s.label.classList.toggle("is-active", s.working);
+    }
+  }
+
+  function render() {
+    renderer.render(scene, camera);
+    placeLabels();
+  }
+
   function resize(width: number, height: number) {
+    box.width = width;
+    box.height = height;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -237,7 +277,7 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
     last = now;
     time += dt;
     update(time, dt);
-    renderer.render(scene, camera);
+    render();
     raf = requestAnimationFrame(frame);
   };
 
@@ -255,7 +295,7 @@ export function mountAgentCore(root: HTMLElement, gl: WebGL2RenderingContext): v
 
   const drawStill = () => {
     update(time, 0);
-    renderer.render(scene, camera);
+    render();
   };
 
   new ResizeObserver(([entry]) => {
