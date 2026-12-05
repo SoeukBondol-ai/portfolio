@@ -1,4 +1,4 @@
-<div class="core" aria-hidden="true">
+<div class="core" data-agent-core aria-hidden="true">
   <canvas></canvas>
 </div>
 
@@ -26,6 +26,9 @@
     filter: blur(0.5px);
     transition: opacity 900ms var(--ease);
   }
+  .core.is-live::before {
+    opacity: 0;
+  }
   canvas {
     position: absolute;
     inset: 0;
@@ -34,4 +37,28 @@
     opacity: 0;
     transition: opacity 900ms var(--ease);
   }
+  .core.is-live canvas {
+    opacity: 1;
+  }
 </style>
+
+<script>
+  // three.js loads after first paint, and only when WebGL2 exists; otherwise the CSS orb stays.
+  const root = document.querySelector<HTMLElement>("[data-agent-core]");
+  if (root) {
+    requestAnimationFrame(() =>
+      setTimeout(async () => {
+        const gl = root.querySelector("canvas")?.getContext("webgl2", {
+          alpha: true,
+          antialias: true,
+          premultipliedAlpha: true,
+          stencil: false,
+          powerPreference: "high-performance",
+        });
+        if (!gl) return;
+        const { mountAgentCore } = await import("../scripts/agent-core");
+        mountAgentCore(root, gl);
+      }),
+    );
+  }
+</script>

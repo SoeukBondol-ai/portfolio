@@ -10,6 +10,7 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 
 - [Astro](https://astro.build) — static site framework
 - [Tailwind CSS](https://tailwindcss.com) — utility-first styling
+- [three.js](https://threejs.org) — the hero's 3D agent core, loaded after first paint
 - Inter, JetBrains Mono — typography (self-hosted via Fontsource)
 
 ## Project Structure
@@ -35,6 +36,9 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 │   ├── pages/
 │   │   ├── index.astro
 │   │   └── khmer.astro      # Khmer digit recognition live demo
+│   ├── scripts/
+│   │   ├── agent-core.ts          # three.js "agent core" scene, lazy-loaded
+│   │   └── agent-core-shaders.ts  # GLSL for the core blob and glow points
 │   └── styles/
 │       └── global.css
 ├── .github/
