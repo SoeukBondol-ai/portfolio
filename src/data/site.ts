@@ -61,7 +61,7 @@ export const projects: readonly Project[] = [
 
 export const about = {
   lead: "I build AI for messy, real-world data, including the Khmer documents most models can't read.",
-  rest: "Retrieval-augmented agents, layout-aware parsing, and streaming pipelines, taken from research paper to production.",
+  rest: "RAG agents, layout-aware parsing, and streaming pipelines, taken from research paper to production.",
 } as const;
 
 export const capabilities: readonly { title: string; items: readonly string[] }[] = [

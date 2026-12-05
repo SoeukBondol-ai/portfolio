@@ -1,5 +1,9 @@
 ---
 import { projects } from "../data/site";
+
+// In two columns an odd count of regular cards leaves one alone; let it span the row.
+const regular = projects.filter((p) => !p.featured).length;
+const lastSpans = regular % 2 === 1;
 ---
 
 <section id="work" class="section">
@@ -8,7 +12,11 @@ import { projects } from "../data/site";
     <ul class="grid">
       {
         projects.map((p, i) => (
-          <li class:list={{ featured: p.featured }} data-reveal style={`--i:${i % 2}`}>
+          <li
+            class:list={{ featured: p.featured, wide: lastSpans && !p.featured && i === projects.length - 1 }}
+            data-reveal
+            style={`--i:${i % 2}`}
+          >
             <article class="card">
               <div class="text">
                 <p class="kind">{p.kind}</p>
@@ -51,7 +59,8 @@ import { projects } from "../data/site";
       grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
-    .featured {
+    .featured,
+    .wide {
       grid-column: 1 / -1;
     }
   }
