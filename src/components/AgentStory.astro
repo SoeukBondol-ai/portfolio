@@ -1,0 +1,427 @@
+---
+import { story } from "../data/site";
+
+const count = story.steps.length;
+---
+
+<section id="story" class="story" data-story style={`--steps:${count}`}>
+  <div class="pin">
+    <div class="container layout">
+      <div class="copy">
+        <h2>{story.title}</h2>
+        <ol class="steps">
+          {
+            story.steps.map((s, i) => (
+              <li class="step" data-step={i} class:list={{ "is-active": i === 0 }}>
+                <button type="button" data-goto={i}>
+                  <span class="title">{s.title}</span>
+                  <span class="body">{s.body}</span>
+                </button>
+                <span class="bar" aria-hidden="true" />
+              </li>
+            ))
+          }
+        </ol>
+        <div class="segments" aria-hidden="true">
+          {story.steps.map((_, i) => <span data-seg={i} />)}
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        {story.steps.map((_, i) => <span class="bg" data-bg={i} class:list={{ "is-active": i === 0 }} />)}
+        <canvas></canvas>
+        {
+          story.steps.map((s, i) => (
+            <p class="chip" data-chip={i} class:list={{ "is-active": i === 0 }}>
+              <code>{s.tag}</code>
+              <span>{s.chip}</span>
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Each step gets ~80svh of scroll while the stage stays pinned. */
+  .story {
+    position: relative;
+    height: calc(var(--steps) * 80svh + 100svh);
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 84px) 28px;
+    overflow: hidden;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    height: 100%;
+    max-height: 760px;
+  }
+  h2 {
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .steps {
+    margin-top: clamp(24px, 4vh, 44px);
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+  .step {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .step button {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding: 16px 0 18px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--faint);
+    transition: color 400ms var(--ease);
+  }
+  .body {
+    display: grid;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    opacity: 0;
+    transition:
+      opacity 500ms var(--ease),
+      max-height 600ms var(--ease);
+    max-height: 0;
+    text-wrap: pretty;
+  }
+  .step.is-active .title {
+    color: var(--ink);
+  }
+  .step.is-active .body {
+    max-height: 5em;
+    opacity: 1;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #1f8fd6, #4b48d6 55%, #ff4f9d);
+    transform: scaleX(var(--fill, 0));
+    transform-origin: left;
+  }
+  .segments {
+    display: none;
+  }
+
+  .stage {
+    position: relative;
+    height: 100%;
+    min-height: 360px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 30px 80px -20px rgb(60 70 140 / 0.28);
+    isolation: isolate;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms var(--ease);
+  }
+  .bg.is-active {
+    opacity: 1;
+  }
+  .bg[data-bg="0"] {
+    background: radial-gradient(120% 90% at 85% 10%, #e8f1ff, transparent 60%), linear-gradient(140deg, #5f9ced, #a9cdf8 55%, #e3eeff);
+  }
+  .bg[data-bg="1"] {
+    background: radial-gradient(120% 90% at 85% 10%, #f3f0ff, transparent 60%), linear-gradient(140deg, #8483ea, #c2bff9 55%, #eeeaff);
+  }
+  .bg[data-bg="2"] {
+    background: radial-gradient(120% 90% at 85% 10%, #fff1f8, transparent 60%), linear-gradient(140deg, #df7fb9, #f3bfdc 55%, #ffeef6);
+  }
+  .bg[data-bg="3"] {
+    background: radial-gradient(120% 90% at 85% 10%, #e4faf8, transparent 60%), linear-gradient(140deg, #2b98ad, #85cfd9 55%, #e0f6f5);
+  }
+  .bg[data-bg="4"] {
+    background: radial-gradient(120% 90% at 85% 10%, #fff4e6, transparent 60%), linear-gradient(140deg, #ec9a52, #f8cd9c 55%, #fff2e2);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 900ms var(--ease);
+  }
+  .stage.is-live canvas {
+    opacity: 1;
+  }
+  .chip {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 40px);
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 24px rgb(30 40 90 / 0.12);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 500ms var(--ease),
+      transform 500ms var(--ease);
+  }
+  /* The outgoing chip leaves before the next one arrives, so they never overlap. */
+  .chip {
+    transition-duration: 250ms;
+  }
+  .chip.is-active {
+    opacity: 1;
+    transform: none;
+    transition-duration: 500ms;
+    transition-delay: 250ms;
+  }
+  .chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip code {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: 500 12px/1.4 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Phones and small tablets: card on top, the active step's text below. */
+  @media (max-width: 899px) {
+    .pin {
+      padding-block: calc(env(safe-area-inset-top, 0px) + 76px) calc(env(safe-area-inset-bottom, 0px) + 20px);
+    }
+    .layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 20px;
+      max-height: none;
+    }
+    .stage {
+      grid-row: 1;
+      min-height: 0;
+      border-radius: 24px;
+    }
+    .copy {
+      grid-row: 2;
+    }
+    h2 {
+      font-size: clamp(24px, 6.4vw, 32px);
+    }
+    .steps {
+      display: grid;
+      margin-top: 14px;
+      border: 0;
+    }
+    .step {
+      grid-area: 1 / 1;
+      border: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 400ms var(--ease),
+        visibility 0s 400ms;
+    }
+    .step.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 400ms var(--ease);
+    }
+    .step button {
+      padding: 0;
+      cursor: default;
+    }
+    .title {
+      font-size: 17px;
+    }
+    .body {
+      font-size: 15px;
+    }
+    .bar {
+      display: none;
+    }
+    .segments {
+      display: grid;
+      grid-template-columns: repeat(var(--steps), 1fr);
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .segments span {
+      height: 3px;
+      border-radius: 3px;
+      background:
+        linear-gradient(90deg, var(--ink), var(--ink)) left / calc(var(--fill, 0) * 100%) 100% no-repeat,
+        rgb(0 0 0 / 0.1);
+    }
+    .chip {
+      left: 12px;
+      bottom: 12px;
+      font-size: 13px;
+    }
+  }
+
+  /* Without JS there is no pinning: show every step, statically. */
+  :global(html:not(.js)) .story {
+    height: auto;
+  }
+  :global(html:not(.js)) .pin {
+    position: static;
+    height: auto;
+  }
+  :global(html:not(.js)) .body {
+    max-height: none;
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-story]");
+  if (section) {
+    const stage = section.querySelector<HTMLElement>(".stage")!;
+    const canvas = stage.querySelector("canvas")!;
+    const steps = [...section.querySelectorAll<HTMLElement>("[data-step]")];
+    const segs = [...section.querySelectorAll<HTMLElement>("[data-seg]")];
+    const bgs = [...section.querySelectorAll<HTMLElement>("[data-bg]")];
+    const chips = [...section.querySelectorAll<HTMLElement>("[data-chip]")];
+    const n = steps.length;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let scene: import("../scripts/agent-story").StoryScene | null = null;
+    let active = -1;
+    let shown = 0;
+    let time = 0;
+    let last = performance.now();
+    let raf = 0;
+    const pointer = { x: 0, y: 0 };
+    const eased = { x: 0, y: 0 };
+
+    // 0 when the section's top reaches the viewport top, 1 when its end does.
+    const progress = () => {
+      const rect = section.getBoundingClientRect();
+      return Math.min(1, Math.max(0, -rect.top / Math.max(rect.height - innerHeight, 1)));
+    };
+
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      for (const list of [steps, bgs, chips]) list.forEach((el, k) => el.classList.toggle("is-active", k === i));
+    };
+
+    const updateUi = (p: number) => {
+      const x = p * n;
+      setActive(Math.min(n - 1, Math.floor(x)));
+      steps.forEach((el, k) => el.style.setProperty("--fill", String(Math.min(1, Math.max(0, x - k)))));
+      segs.forEach((el, k) => el.style.setProperty("--fill", String(Math.min(1, Math.max(0, x - k)))));
+      // Morph between shapes happens around each step boundary.
+      return Math.min(n - 1, Math.max(0, x - 0.5));
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      if (!reduced) time += dt;
+      const target = updateUi(progress());
+      const k = 1 - Math.pow(1 - 0.09, dt * 60);
+      shown += (target - shown) * (reduced ? 1 : k);
+      eased.x += (pointer.x - eased.x) * k;
+      eased.y += (pointer.y - eased.y) * k;
+      scene?.frame(shown, time, eased);
+      raf = requestAnimationFrame(tick);
+    };
+
+    let onScreen = false;
+    const sync = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      } else if (!run && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    }).observe(section);
+    document.addEventListener("visibilitychange", sync);
+
+    section.querySelectorAll<HTMLElement>("[data-goto]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.goto);
+        const top = section.getBoundingClientRect().top + scrollY;
+        const span = section.offsetHeight - innerHeight;
+        scrollTo({ top: top + ((i + 0.55) / n) * span, behavior: reduced ? "auto" : "smooth" });
+      }),
+    );
+
+    if (!reduced) {
+      stage.addEventListener(
+        "pointermove",
+        (e) => {
+          const r = stage.getBoundingClientRect();
+          pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        },
+        { passive: true },
+      );
+      stage.addEventListener("pointerleave", () => Object.assign(pointer, { x: 0, y: 0 }));
+    }
+
+    // three.js loads only when the story nears the viewport, and only with WebGL2.
+    new IntersectionObserver(
+      async ([e], io) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
+        if (!gl) return;
+        const { mountStory } = await import("../scripts/agent-story");
+        scene = mountStory(canvas, gl, innerWidth < 700 ? 4200 : 7000);
+        new ResizeObserver(([entry]) => scene!.resize(entry.contentRect.width, entry.contentRect.height)).observe(stage);
+        scene.resize(stage.clientWidth, stage.clientHeight);
+        requestAnimationFrame(() => stage.classList.add("is-live"));
+      },
+      { rootMargin: "50% 0px" },
+    ).observe(section);
+  }
+</script>
