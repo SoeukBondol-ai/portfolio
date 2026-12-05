@@ -23,13 +23,18 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 │   ├── components/
 │   │   ├── Nav.astro
 │   │   ├── Hero.astro
-│   │   ├── Projects.astro
+│   │   ├── AgentCore.astro  # hero canvas box + CSS orb fallback
+│   │   ├── Work.astro
+│   │   ├── About.astro
 │   │   ├── Contact.astro
 │   │   └── Footer.astro
+│   ├── data/
+│   │   └── site.ts          # all page content: profile, projects, capabilities
 │   ├── layouts/
 │   │   └── Base.astro
 │   ├── pages/
-│   │   └── index.astro
+│   │   ├── index.astro
+│   │   └── khmer.astro      # Khmer digit recognition live demo
 │   └── styles/
 │       └── global.css
 ├── .github/
