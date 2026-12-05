@@ -59,21 +59,41 @@ export const projects: readonly Project[] = [
   },
 ];
 
-// An illustrative run of the KhmerDoc-Ai pipeline, shown as an agent trace.
-export const agentRun = {
-  eyebrow: "How I build",
-  title: "Agents that read, retrieve, and answer.",
-  body: "I build retrieval-augmented agents over real documents. Parse the layout, retrieve the evidence, answer with citations, then measure every step.",
-  label: "Example run · KhmerDoc-Ai",
-  prompt: "What is the total on this Khmer invoice, and who issued it?",
+// The scroll story: one particle cloud morphs through each stage of a document agent.
+export const story = {
+  title: "From a messy page to a grounded answer.",
   steps: [
-    { tool: "plan", detail: "Parse layout, find the totals block, answer with sources", ms: 420 },
-    { tool: "ocr.layout", detail: "invoice.pdf → 42 fields, 3 tables", ms: 820 },
-    { tool: "retrieve", detail: "\"total amount\" · top_k 5 · KH‑FUNSD index", ms: 140 },
-    { tool: "llm.answer", detail: "Grounded on 2 passages", ms: 960 },
+    {
+      title: "Read the page.",
+      body: "Layout-aware OCR turns scanned Khmer invoices and forms into clean, structured fields.",
+      tag: "ocr.layout",
+      chip: "invoice_kh.pdf → 42 fields",
+    },
+    {
+      title: "Map the meaning.",
+      body: "Every passage becomes a vector, so related ideas sit close together, in any language.",
+      tag: "embed",
+      chip: "12,480 chunks · 1,024-d",
+    },
+    {
+      title: "Find the evidence.",
+      body: "A question pulls only the passages that matter, ranked and ready to cite.",
+      tag: "retrieve",
+      chip: "top_k 5 · score 0.91",
+    },
+    {
+      title: "Think it through.",
+      body: "The model plans, calls tools, and checks its own work before it answers.",
+      tag: "reason",
+      chip: "plan → sql() → verify",
+    },
+    {
+      title: "Answer with sources.",
+      body: "A grounded reply, streamed in real time, with every claim traced back to the page.",
+      tag: "answer",
+      chip: "KHR 1,240,000 · 2 sources",
+    },
   ],
-  answer: "The total is KHR 1,240,000, issued by the vendor named in the header block.",
-  citations: ["p.1 · header", "p.1 · totals"],
 } as const;
 
 export const about = {
