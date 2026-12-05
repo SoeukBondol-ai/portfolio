@@ -1,333 +1,44 @@
 ---
-
+import { contact, profile } from "../data/site";
 ---
 
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <div class="sec-eye reveal">
-      <span class="sec-eye-num">04</span>
-      <div class="sec-eye-line"></div>
-      <span class="sec-eye-txt">Contact</span>
-    </div>
-
-    <div class="contact-layout">
-      <div class="cl reveal">
-        <h2 class="ct-big font-display">
-          LET'S<br />
-          <span class="stroke">BUILD</span><br />
-          <em>SOMETHING.</em>
-        </h2>
-        <p class="ct-desc">
-          Open to data science roles, ML consulting, freelance projects, and
-          interesting collaborations. Based in Cambodia — available remotely
-          worldwide. I reply to everything.
-        </p>
-        <a href="mailto:soeukbondolcc@gmail.com" class="email-cta">
-          <span class="ec-label font-mono">Send me an email</span>
-          <span class="ec-addr font-mono">soeukbondolcc@gmail.com</span>
-          <span class="ec-arrow">↗</span>
-        </a>
-      </div>
-
-      <div class="cr reveal" style="transition-delay:0.15s">
-        <div class="socials">
-          <a
-            href="https://github.com/SoeukBondol-ai"
-            target="_blank"
-            rel="noopener"
-            class="soc"
-          >
-            <div class="soc-left">
-              <div class="soc-ico">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  ><path
-                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-                  ></path></svg
-                >
-              </div>
-              <div>
-                <div class="soc-name">GitHub</div>
-                <div class="soc-sub font-mono">@SoeukBondol-ai</div>
-              </div>
-            </div>
-            <span class="soc-arr">↗</span>
-          </a>
-
-          <a href="mailto:soeukbondolcc@gmail.com" class="soc">
-            <div class="soc-left">
-              <div class="soc-ico">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  ><rect x="2" y="4" width="20" height="16" rx="2"></rect><path
-                    d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg
-                >
-              </div>
-              <div>
-                <div class="soc-name">Gmail</div>
-                <div class="soc-sub font-mono">soeukbondolcc@gmail.com</div>
-              </div>
-            </div>
-            <span class="soc-arr">↗</span>
-          </a>
-        </div>
-
-        <!-- availability card -->
-        <div class="avail font-mono">
-          <div class="avail-top">
-            <span class="avail-dot"></span>
-            <span class="avail-status">Available for opportunities</span>
-          </div>
-          <div class="avail-details">
-            <div class="ad-row">
-              <span class="adk">Type</span><span class="adv"
-                >Full-time · Freelance · Contract</span
-              >
-            </div>
-            <div class="ad-row">
-              <span class="adk">Mode</span><span class="adv"
-                >Remote worldwide</span
-              >
-            </div>
-            <div class="ad-row">
-              <span class="adk">TZ</span><span class="adv">ICT (UTC+7)</span>
-            </div>
-            <div class="ad-row">
-              <span class="adk">Response</span><span class="adv acid"
-                >&lt; 24h</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
+<section id="contact" class="section">
+  <div class="container inner" data-reveal>
+    <h2>{contact.title}</h2>
+    <p class="sub">{contact.sub}</p>
+    <div class="actions">
+      <a class="pill pill-dark" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a class="pill pill-light" href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </section>
 
 <style>
-  .contact {
-    position: relative;
-    z-index: 1;
-    padding: 5rem 1.5rem 5.5rem;
-    border-top: 1px solid var(--border);
-    background: var(--bg);
+  .inner {
+    text-align: center;
   }
-  @media (min-width: 640px) {
-    .contact {
-      padding: 6.5rem 2.5rem 7rem;
-    }
+  h2 {
+    max-width: 12em;
+    margin-inline: auto;
+    font-size: clamp(40px, 5.6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
-  .contact-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .contact-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-  @media (min-width: 900px) {
-    .contact-layout {
-      grid-template-columns: 1fr 1fr;
-      gap: 4.5rem;
-    }
-  }
-
-  .ct-big {
-    font-size: clamp(3.2rem, 8.5vw, 6.2rem);
-    line-height: 0.9;
-    margin-bottom: 1.75rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .stroke {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.12);
-  }
-  .ct-big em {
-    color: var(--acid);
-    font-style: normal;
-  }
-  .ct-desc {
-    font-size: 0.95rem;
+  .sub {
+    max-width: 40ch;
+    margin: 20px auto 0;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.45;
     color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-    max-width: 420px;
+    text-wrap: pretty;
   }
-
-  .email-cta {
+  .actions {
     display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding: 1.4rem 1.6rem;
-    border: 1px solid rgba(225, 29, 72, 0.15);
-    border-radius: 12px;
-    background: rgba(225, 29, 72, 0.03);
-    text-decoration: none;
-    transition:
-      background-color 0.25s ease,
-      border-color 0.25s ease,
-      transform 0.25s ease;
-    position: relative;
-    box-shadow: 0 4px 15px rgba(225, 29, 72, 0.02);
-  }
-  .email-cta:hover {
-    background-color: rgba(225, 29, 72, 0.06);
-    border-color: rgba(225, 29, 72, 0.35);
-    transform: translateY(-1px);
-  }
-  .ec-label {
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .ec-addr {
-    font-size: clamp(0.85rem, 2vw, 1rem);
-    font-weight: 600;
-    color: var(--acid);
-  }
-  .ec-arrow {
-    position: absolute;
-    top: 1.4rem;
-    right: 1.6rem;
-    color: var(--acid);
-    font-size: 1.15rem;
-    font-weight: 600;
-  }
-
-  .socials {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    margin-bottom: 1.5rem;
-  }
-  .soc {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 1.4rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--ink);
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.01);
-  }
-  .soc:hover {
-    border-color: rgba(15, 23, 42, 0.12);
-    background: var(--lift);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.03);
-  }
-  .soc-left {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .soc-ico {
-    width: 38px;
-    height: 38px;
-    background: var(--dim);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: center;
-    color: var(--muted);
-    transition: color 0.2s ease, background-color 0.2s ease;
-  }
-  .soc:hover .soc-ico {
-    color: var(--acid);
-    background-color: rgba(225, 29, 72, 0.05);
-  }
-  .soc-name {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 0.15rem;
-  }
-  .soc-sub {
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-  .soc-arr {
-    color: var(--muted);
-    transition:
-      color 0.2s ease,
-      transform 0.2s ease;
-  }
-  .soc:hover .soc-arr {
-    color: var(--acid);
-    transform: translate(2px, -2px);
-  }
-
-  .avail {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.01);
-  }
-  .avail-top {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 1.3rem;
-    border-bottom: 1px solid var(--border);
-    background: rgba(225, 29, 72, 0.03);
-  }
-  .avail-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--acid);
-    animation: pulse 2s ease infinite;
-  }
-  .avail-status {
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--acid);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .avail-details {
-    padding: 1.1rem 1.3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .ad-row {
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-  }
-  .adk {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--muted);
-    width: 64px;
-    flex-shrink: 0;
-    letter-spacing: 0.04em;
-  }
-  .adv {
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .adv.acid {
-    color: var(--acid);
-    font-weight: 600;
+    gap: 12px;
+    margin-top: 36px;
   }
 </style>

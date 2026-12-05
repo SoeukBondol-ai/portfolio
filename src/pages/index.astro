@@ -2,23 +2,20 @@
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
-import Terminal from "../components/Terminal.astro";
-import Projects from "../components/Projects.astro";
-import Stack from "../components/Stack.astro";
+import AgentRun from "../components/AgentRun.astro";
+import Work from "../components/Work.astro";
+import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Base
-  title="Soeuk Bondol — Data Scientist & Machine Learning Engineer"
-  desc="Professional portfolio of Soeuk Bondol, a Data Scientist and ML Engineer based in Phnom Penh, Cambodia. Specializing in Document AI & RAG (KhmerDoc-Ai), real-time event streaming pipelines (Kafka, PySpark), MLOps, and Computer Vision."
->
+<Base>
   <Nav />
   <main>
     <Hero />
-    <Terminal />
-    <Projects />
-    <Stack />
+    <AgentRun />
+    <Work />
+    <About />
     <Contact />
   </main>
   <Footer />

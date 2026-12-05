@@ -1,0 +1,68 @@
+---
+import { about, capabilities } from "../data/site";
+---
+
+<section id="about" class="section">
+  <div class="container">
+    <p class="statement" data-reveal>
+      {about.lead} <span>{about.rest}</span>
+    </p>
+    <div class="groups">
+      {
+        capabilities.map((g, i) => (
+          <div class="group" data-reveal style={`--i:${i}`}>
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .statement {
+    max-width: 25em;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .statement span {
+    color: var(--faint);
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: clamp(64px, 8vw, 112px);
+  }
+  @media (min-width: 760px) {
+    .groups {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+  .group {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  ul {
+    margin-top: 14px;
+    list-style: none;
+  }
+  li {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+</style>

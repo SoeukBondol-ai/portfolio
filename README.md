@@ -10,32 +10,36 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 
 - [Astro](https://astro.build) — static site framework
 - [Tailwind CSS](https://tailwindcss.com) — utility-first styling
-- Inter, Plus Jakarta Sans, JetBrains Mono — typography (self-hosted via Fontsource)
+- [three.js](https://threejs.org) — the hero's 3D agent core, loaded after first paint
+- Inter, JetBrains Mono — typography (self-hosted via Fontsource)
 
 ## Project Structure
 
 ```
 /
 ├── public/
-│   ├── asciinema/          # self-hosted asciinema-player (css + js)
-│   ├── recordings/         # portfolio.cast — terminal showcase recording
 │   ├── 404.html            # redirects wrong URLs to /portfolio/
 │   └── favicon.svg
-├── scripts/
-│   └── gen-terminal-cast.py  # regenerates public/recordings/portfolio.cast
 ├── src/
 │   ├── components/
 │   │   ├── Nav.astro
 │   │   ├── Hero.astro
-│   │   ├── Terminal.astro   # asciinema terminal showcase (like pi.dev)
-│   │   ├── Projects.astro
-│   │   ├── Stack.astro
+│   │   ├── AgentCore.astro  # hero canvas box + CSS orb fallback
+│   │   ├── AgentRun.astro   # animated agent trace (example KhmerDoc-Ai run)
+│   │   ├── Work.astro
+│   │   ├── About.astro
 │   │   ├── Contact.astro
 │   │   └── Footer.astro
+│   ├── data/
+│   │   └── site.ts          # all page content: profile, projects, capabilities
 │   ├── layouts/
 │   │   └── Base.astro
 │   ├── pages/
-│   │   └── index.astro
+│   │   ├── index.astro
+│   │   └── khmer.astro      # Khmer digit recognition live demo
+│   ├── scripts/
+│   │   ├── agent-core.ts          # three.js "agent core" scene, lazy-loaded
+│   │   └── agent-core-shaders.ts  # GLSL for the core blob and glow points
 │   └── styles/
 │       └── global.css
 ├── .github/
@@ -45,24 +49,6 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 ├── tailwind.config.mjs
 └── package.json
 ```
-
-## Terminal showcase
-
-The "Terminal" section plays a scripted terminal session (autoplay, looping) with
-[asciinema-player](https://github.com/asciinema/asciinema-player) — same idea as
-the pi.dev landing page. The player is self-hosted under `public/asciinema/` and
-the recording lives at `public/recordings/portfolio.cast` (`.cast` = JSON Lines:
-ANSI output + timestamps).
-
-To edit the demo (commands, timing, content), change
-`scripts/gen-terminal-cast.py` and regenerate:
-
-```bash
-python3 scripts/gen-terminal-cast.py
-```
-
-The theme is baked into the cast header so the terminal always matches the
-site's accent palette.
 
 ## Commands
 
