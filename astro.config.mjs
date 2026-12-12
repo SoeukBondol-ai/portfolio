@@ -10,8 +10,8 @@ export default defineConfig({
     build: { chunkSizeWarningLimit: 600 },
   },
 
-  site: 'https://soeukbondol-ai.github.io',
-  base: '/portfolio/',
+  site: 'https://soeukbondol.cv',
+  base: '/',
   output: 'static',
   integrations: [sitemap()],
 });
