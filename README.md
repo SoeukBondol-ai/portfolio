@@ -18,7 +18,8 @@ Built with Astro and Tailwind CSS. Deployed via GitHub Pages.
 ```
 /
 ├── public/
-│   ├── 404.html            # redirects wrong URLs to /portfolio/
+│   ├── 404.html            # redirects wrong URLs to the home page
+│   ├── CNAME               # custom domain: soeukbondol.cv
 │   └── favicon.svg
 ├── src/
 │   ├── components/
